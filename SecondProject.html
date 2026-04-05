@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+    <style>
+        #screen{
+            width: 95%;
+            height: 50px;
+            font-size: 22px;
+            margin-bottom: 16px;
+            text-align: right;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        button:hover{
+            background: #f09898;
+        }
+
+    </style>
+
+</head>
+<body style="background: color #f1f1f1;display: flex;align-items: center;height: 650px;font-family: Arial, Helvetica, sans-serif;justify-content: center;">
+   
+   <div style="background: #2c2c2c;padding: 20px;border-radius: 15px;box-shadow: 20px;">
+     <h1 style="text-transform: uppercase;text-align: center;color: white;">casio</h1>
+    <input type="text" id="screen">
+
+     <div style="display: grid;grid-template-columns: repeat(4,70px);gap: 10px;">
+
+        <button onclick="clearScreen()" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">C</button>
+        <button onclick="press('%')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">%</button>
+        <button onclick="press('-')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">-</button>
+        <button onclick="press('/')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">÷</button>
+       
+        <button onclick="press('7')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">7</button>
+        <button onclick="press('8')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">8</button>
+        <button onclick="press('9')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">9</button>
+        <button onclick="press('*')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">×</button>
+
+        <button  onclick="press('4')"style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">4</button>
+        <button onclick="press('5')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">5</button>
+        <button onclick="press('6')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">6</button>
+        <button onclick="press('+')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">+</button>
+        
+        <button onclick="press('1')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">1</button>
+        <button onclick="press('2')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">2</button>
+        <button onclick="press('3')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">3</button>
+        
+
+        <button onclick="press(',')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">,</button>
+        <button onclick="press('0')" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">0</button>
+        <button onclick="calculate()" style="height: 60px;font-size: 18px;border: none;border-radius: 10px;background: #444;color: wheat;cursor: pointer;">=</button>
+
+     </div>
+        <script>
+    function press (value){
+        document.getElementById("screen").value += value;
+    }
+    function calculate() {
+        let expression = document.getElementById("screen").value;
+        
+        expression = expression.replace(/%/g, "/100");
+       
+        let result = eval(expression);
+        
+        document.getElementById("screen").value =
+             document.getElementById("screen").value = expression + "=" + result; 
+
+    }
+    function clearScreen() {
+        document.getElementById('screen').value ="";
+    }
+    
+
+   </script>
+   </div>
+       
+
+</body>
+</html>
+
